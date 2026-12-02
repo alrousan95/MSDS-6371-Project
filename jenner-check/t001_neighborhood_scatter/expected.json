@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-02T04:30:00Z",
+  "_captured_run_id": "r_c052a1e57bde475fa0a946bb22299839",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TRAINNEIGHBORHOOD2 has 80 observations and 5 variables.",
+    "NOTE: PROC SGPLOT data=WORK.TRAINNEIGHBORHOOD"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
