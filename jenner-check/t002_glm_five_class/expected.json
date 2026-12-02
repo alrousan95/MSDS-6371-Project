@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-02T04:30:00Z",
+  "_captured_run_id": "r_ee6550f631c84b1cb13392c1c09ab3c0",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TRAIN2 has 80 observations and 41 variables.",
+    "NOTE: PROC GLM data=WORK.TRAIN2"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

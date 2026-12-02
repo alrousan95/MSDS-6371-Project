@@ -1,0 +1,106 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock rows standing in for the Kaggle Ames train.csv */
+4          data train;
+5            infile datalines dsd truncover;
+6            input Id Neighborhood :$12. GrLivArea SalePrice;
+7            datalines;
+88         ;
+89         run;
+NOTE: DATA WORK.TRAIN
+
+NOTE: Processing inline DATALINES (80 lines)
+
+NOTE: The data set WORK.TRAIN has 80 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+90
+91         data train;
+92         set train;
+93         logsaleprice = log(saleprice);
+94         run;
+NOTE: DATA WORK.TRAIN
+
+
+NOTE: There were 80 observations read from the data set WORK.TRAIN.
+NOTE: The data set WORK.TRAIN has 80 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+95         data trainNeighborhood;
+96         set train;
+97         where Neighborhood contains "Edwards"
+98         	or Neighborhood contains "NAmes"
+99         	or Neighborhood contains "BrkSide";
+100        run;
+NOTE: DATA WORK.TRAINNEIGHBORHOOD
+
+
+NOTE: There were 80 observations read from the data set WORK.TRAIN.
+      WHERE (Neighborhood contains 'Edwards') or (Neighborhood contains 'NAmes') or (Neighborhood contains 'BrkSide');
+NOTE: The data set WORK.TRAINNEIGHBORHOOD has 80 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+101
+102        proc sgplot data = trainNeighborhood;
+103        scatter x = GrLivArea y = SalePrice / group = Neighborhood
+104        markerattrs = (symbol=CircleFilled size=7);
+105        title 'Neighborhood Sale Price vs Square Footage';
+106        run;
+NOTE: PROC SGPLOT data=WORK.TRAINNEIGHBORHOOD
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+107
+108        data trainNeighborhood;
+109        set trainneighborhood;
+110        logsaleprice = log(saleprice);
+111        run;
+NOTE: DATA WORK.TRAINNEIGHBORHOOD
+
+
+NOTE: There were 80 observations read from the data set WORK.TRAINNEIGHBORHOOD.
+NOTE: The data set WORK.TRAINNEIGHBORHOOD has 80 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+112
+113        data trainNeighborhood2;
+114        set trainNeighborhood;
+115        where Id ~= 524 AND Id ~= 643 AND Id ~= 725 AND Id ~= 1299 AND Id ~= 1424;
+116        run;
+NOTE: DATA WORK.TRAINNEIGHBORHOOD2
+
+
+NOTE: There were 80 observations read from the data set WORK.TRAINNEIGHBORHOOD.
+      WHERE (Id not = 524) and (Id not = 643) and (Id not = 725) and (Id not = 1299) and (Id not = 1424);
+NOTE: The data set WORK.TRAINNEIGHBORHOOD2 has 80 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+117
+118        data trainNeighborhood;
+119        set trainneighborhood;
+120        logGrLivArea = log(GrLivArea);
+121        run;
+NOTE: DATA WORK.TRAINNEIGHBORHOOD
+
+
+NOTE: There were 80 observations read from the data set WORK.TRAINNEIGHBORHOOD.
+NOTE: The data set WORK.TRAINNEIGHBORHOOD has 80 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+122
+123        proc sgplot data = trainNeighborhood;
+124        scatter x = logGrLivArea y = logsaleprice / group = Neighborhood
+125        markerattrs = (symbol=CircleFilled size=7);
+126        title 'Neighborhood Sale Price vs Square Footage';
+127        run;
+NOTE: PROC SGPLOT data=WORK.TRAINNEIGHBORHOOD
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+128
+129

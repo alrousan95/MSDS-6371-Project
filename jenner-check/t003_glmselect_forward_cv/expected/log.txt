@@ -1,0 +1,47 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock rows standing in for the Kaggle Ames data behind train2 */
+4          data train2;
+5            infile datalines dsd truncover;
+6            input Id Neighborhood :$12. MSZoning :$12. LotShape :$12. LotConfig :$12. Condition1 :$12. Condition2 :$12. BldgType :$12. HouseStyle :$12. RoofStyle :$12. BsmtFinType1 :$12. HeatingQC :$12. CentralAir :$12. Electrical :$12. KitchenQual :$12. GarageType :$12. GarageFinish :$12. SaleType :$12. OverallQual OverallCond YearBuilt YearRemodAdd BsmtFinSF1 BsmtFinSF2 BsmtUnfSF GrLivArea FullBath HalfBath BedroomAbvGr TotRmsAbvGrd Fireplaces GarageCars GarageArea WoodDeckSF OpenPorchSF EnclosedPorch ScreenPorch PoolArea YrSold SalePrice;
+7            datalines;
+88         ;
+89         run;
+NOTE: DATA WORK.TRAIN2
+
+NOTE: Processing inline DATALINES (80 lines)
+
+NOTE: The data set WORK.TRAIN2 has 80 observations and 40 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+90
+91         data train2;
+92         set train2;
+93         logsaleprice = log(SalePrice);
+94         run;
+NOTE: DATA WORK.TRAIN2
+
+
+NOTE: There were 80 observations read from the data set WORK.TRAIN2.
+NOTE: The data set WORK.TRAIN2 has 80 observations and 41 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+95
+96         proc glmselect data = train2 plots= all;
+97         class Neighborhood mszoning lotshape lotconfig condition1 condition2 bldgtype housestyle
+98         roofstyle bsmtfintype1 heatingqc centralair electrical kitchenqual garagetype garagefinish saletype;
+99         model logsaleprice = overallqual overallcond yearbuilt yearremodadd bsmtfinsf1 bsmtfinsf2
+100        bsmtunfsf grlivarea fullbath halfbath bedroomabvgr totrmsabvgrd fireplaces garagecars garagearea
+101        wooddecksf openporchsf enclosedporch screenporch poolarea yrsold neighborhood mszoning lotshape lotconfig condition1 condition2 bldgtype housestyle
+102        roofstyle bsmtfintype1 heatingqc centralair electrical kitchenqual garagetype garagefinish saletype
+103        / selection= Forward(stop=CV) cvmethod=random(5) stat=adjrsq;
+104        run;
+NOTE: PROC GLMSELECT data=WORK.TRAIN2
+
+NOTE: ODS plot written: ./ods_output/glmselect_criterionpanel.svg
+NOTE: ODS plot written: ./ods_output/glmselect_coefficients.svg
+NOTE: ODS plot written: ./ods_output/glmselect_ase.svg
+NOTE: PROC GLMSELECT statement used.

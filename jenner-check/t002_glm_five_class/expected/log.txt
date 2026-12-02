@@ -1,0 +1,48 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock rows standing in for the Kaggle Ames data behind train2 */
+4          data train2;
+5            infile datalines dsd truncover;
+6            input Id Neighborhood :$12. MSZoning :$12. LotShape :$12. LotConfig :$12. Condition1 :$12. Condition2 :$12. BldgType :$12. HouseStyle :$12. RoofStyle :$12. BsmtFinType1 :$12. HeatingQC :$12. CentralAir :$12. Electrical :$12. KitchenQual :$12. GarageType :$12. GarageFinish :$12. SaleType :$12. OverallQual OverallCond YearBuilt YearRemodAdd BsmtFinSF1 BsmtFinSF2 BsmtUnfSF GrLivArea FullBath HalfBath BedroomAbvGr TotRmsAbvGrd Fireplaces GarageCars GarageArea WoodDeckSF OpenPorchSF EnclosedPorch ScreenPorch PoolArea YrSold SalePrice;
+7            datalines;
+88         ;
+89         run;
+NOTE: DATA WORK.TRAIN2
+
+NOTE: Processing inline DATALINES (80 lines)
+
+NOTE: The data set WORK.TRAIN2 has 80 observations and 40 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+90
+91         data train2;
+92         set train2;
+93         logsaleprice = log(SalePrice);
+94         run;
+NOTE: DATA WORK.TRAIN2
+
+
+NOTE: There were 80 observations read from the data set WORK.TRAIN2.
+NOTE: The data set WORK.TRAIN2 has 80 observations and 41 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+95
+96         proc glm data = train2 plots = all;
+97         class neighborhood MSZoning BldgType CentralAir KitchenQual;
+98         model logsaleprice = OverallQual OverallCond GrLivArea Neighborhood BsmtFinSF1 YearBuilt
+99         GarageArea BsmtUnfSF BsmtFinSF2 MSZoning Fireplaces YearRemodAdd BldgType GarageCars
+100        CentralAir ScreenPorch WoodDeckSF OpenPorchSF EnclosedPorch KitchenQual HalfBath FullBath
+101        YrSold BedroomAbvGr;
+102        run;
+103
+NOTE: PROC GLM data=WORK.TRAIN2
+
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+NOTE: ODS plot written: ./ods_output/glm_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/glm_residualplots.svg
+NOTE: ODS plot written: ./ods_output/glm_residualplots1.svg
+NOTE: ODS plot written: ./ods_output/glm_residualplots2.svg

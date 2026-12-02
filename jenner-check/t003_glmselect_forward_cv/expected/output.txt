@@ -1,0 +1,103 @@
+                                                   The Jenner System             04:18 Wednesday, December 2, 2026     1
+
+                                                The GLMSELECT Procedure
+
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.TRAIN2     
+                                      Dependent Variable         logsaleprice    
+                                      Selection Method           Forward         
+                                      Select Criterion           SBC             
+                                      Stop Criterion             Cross Validation
+                                      Effect Hierarchy Enforced  None            
+                                      Random Number Seed         20200101        
+
+                                         Number of Observations Read        80
+                                         Number of Observations Used        80
+
+                                             Cross Validation Information   
+
+                                                              Item     Value
+                                           -----------------------  --------
+                                           Cross Validation Method    Random
+                                                   Number of Folds         5
+
+                                                Class Level Information           
+
+                                     Class           Levels  Values               
+                                     ------------  --------  ---------------------
+                                     Neighborhood         3  BrkSide Edwards NAmes
+                                     MSZoning             3  FV RL RM             
+                                     LotShape             3  IR1 IR2 Reg          
+                                     LotConfig            3  Corner CulDSac Inside
+                                     Condition1           3  Artery Feedr Norm    
+                                     Condition2           2  Feedr Norm           
+                                     BldgType             3  1Fam Duplex TwnhsE   
+                                     HouseStyle           3  1.5Fin 1Story 2Story 
+                                     RoofStyle            2  Gable Hip            
+                                     BsmtFinType1         3  ALQ GLQ Unf          
+                                     HeatingQC            3  Ex Gd TA             
+                                     CentralAir           2  N Y                  
+                                     Electrical           2  FuseA SBrkr          
+                                     KitchenQual          3  Ex Gd TA             
+                                     GarageType           3  Attchd BuiltIn Detchd
+                                     GarageFinish         3  Fin RFn Unf          
+                                     SaleType             3  COD New WD           
+
+                                                       Dimensions          
+
+                                             Number of Effects           39
+                                             Number of Parameters        69
+
+                                               Forward Selection Summary                                      
+
+             Step  Effect Entered  Number Effects In  Number Parms In  Adjusted R-Square         SBC  CV PRESS
+         --------  --------------  -----------------  ---------------  -----------------  ----------  --------
+                0  Intercept                       1                1             0.0000   -153.7103   11.3979
+                1  GrLivArea                       2                2             0.5713   -218.1054    5.0555
+                2  OverallQual                     3                3             0.8695   -309.9278    1.5446
+                3  YearBuilt                       4                4            0.9155*  -341.3411*   0.9901*
+
+                                              * Optimal Value of Criterion
+
+                            Selection stopped at a local minimum of the CV PRESS criterion.
+
+                                                     Stop Details                              
+
+                        Candidate For  Effect    Candidate CV PRESS            Compare CV PRESS
+                        -------------  --------  ------------------  --------  ----------------
+                        Entry          PoolArea              0.9901     >                0.9901
+
+                                                     Selected Model                      
+
+                               The selected model is the model at the last step (Step 3).
+                               Effects: Intercept OverallQual YearBuilt GrLivArea        
+
+                                                  Analysis of Variance                      
+
+                            Source                 DF  Sum of Squares  Mean Square   F Value
+                            ---------------  --------  --------------  -----------  --------
+                            Model                   3        10.18674      3.39558    286.30
+                            Error                  76         0.90137      0.01186          
+                            Corrected Total        79        11.08811                       
+
+                                               Root MSE           0.10890
+                                               Dependent Mean    11.46494
+                                               R-Square            0.9187
+                                               Adj R-Sq            0.9155
+                                               AIC             -268.86925
+                                               AICC            -268.05844
+                                               SBC             -341.34115
+                                               CV PRESS           0.99008
+
+                                                  Parameter Estimates                   
+
+                               Parameter          DF  Estimate  Standard Error   t Value
+                               -----------  --------  --------  --------------  --------
+                               Intercept           1  4.454216        0.879156      5.07
+                               OverallQual         1  0.093669        0.005642     16.60
+                               YearBuilt           1  0.002919        0.000446      6.55
+                               GrLivArea           1  0.000394     0.000018156     21.69
+
+

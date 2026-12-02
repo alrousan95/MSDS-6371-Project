@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_neighborhood_scatter",
+  "source_file": "6371 Project Code.sas",
+  "source_blob_sha": "2b52cbc42c50951208dfb6772eb1995f78553bbb",
+  "source_commit": "4f60db15c5aae4ce09036e1dd6bafea2c4384be3",
+  "notes": "Neighborhood subset, log transforms and the two SGPLOT scatters (script lines 1-4, 28-62); Kaggle Ames train.csv replaced by 80 mock rows."
+}
